@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEXORIS SMP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#080d18;color:white}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;background:#101a2d}
+header h2{color:#38aaff}
+a{color:#55baff;text-decoration:none}
+.hero{text-align:center;padding:110px 20px;background:linear-gradient(135deg,#10294a,#080d18)}
+h1{font-size:55px;margin:0;color:#55baff}
+.hero p{font-size:19px;color:#cbd5e1}
+button{padding:13px 22px;border:0;border-radius:8px;background:#168cff;color:white;font-weight:bold;cursor:pointer}
+section{padding:55px 10%;text-align:center}
+.card{background:#111d30;padding:25px;border-radius:12px;margin:12px;display:inline-block;max-width:300px}
+footer{text-align:center;padding:25px;color:#9ca3af}
+</style>
+</head>
+<body>
+<header>
+<h2>VEXORIS SMP</h2>
+<a href="https://discord.gg/KEPPynJsq">Discord</a>
+</header>
+<div class="hero">
+<h1>VEXORIS SMP</h1>
+<p>Ton aventure commence ici.</p>
+<button onclick="copyIP()">COPIER L'IP</button>
+<p id="message"></p>
+</div>
+<section>
+<h2>REJOINS LE SERVEUR</h2>
+<div class="card">
+<h3>Adresse Minecraft</h3>
+<p>VexorisSmp.aternos.me</p>
+<button onclick="copyIP()">Copier l'IP</button>
+</div>
+<div class="card">
+<h3>Notre Discord</h3>
+<p>Rejoins la communauté VEXORIS SMP!</p>
+<a href="https://discord.gg/KEPPynJsq"><button>REJOINDRE</button></a>
+</div>
+</section>
+<section>
+<h2>À PROPOS</h2>
+<div class="card"><h3>Vanilla SMP</h3><p>Une aventure Minecraft survie.</p></div>
+<div class="card"><h3>Communauté</h3><p>Joue et construis avec les autres.</p></div>
+<div class="card"><h3>PvP</h3><p>Prépare-toi à relever des défis!</p></div>
+</section>
+<footer>© 2026 VEXORIS SMP</footer>
+<script>
+function copyIP(){
+navigator.clipboard.writeText("VexorisSmp.aternos.me").then(()=>{
+document.getElementById("message").textContent="IP copiée!";
+}).catch(()=>{
+document.getElementById("message").textContent="IP : VexorisSmp.aternos.me";
+});
+}
+</script>
+</body>
+</html>
