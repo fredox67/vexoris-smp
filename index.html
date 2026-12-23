@@ -1,63 +1,221 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VEXORIS SMP</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#080d18;color:white}
-header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;background:#101a2d}
-header h2{color:#38aaff}
-a{color:#55baff;text-decoration:none}
-.hero{text-align:center;padding:110px 20px;background:linear-gradient(135deg,#10294a,#080d18)}
-h1{font-size:55px;margin:0;color:#55baff}
-.hero p{font-size:19px;color:#cbd5e1}
-button{padding:13px 22px;border:0;border-radius:8px;background:#168cff;color:white;font-weight:bold;cursor:pointer}
-section{padding:55px 10%;text-align:center}
-.card{background:#111d30;padding:25px;border-radius:12px;margin:12px;display:inline-block;max-width:300px}
-footer{text-align:center;padding:25px;color:#9ca3af}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #07140b;
+    color: white;
+}
+
+header {
+    background: #102719;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: #55e879;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 120px 20px;
+    background: linear-gradient(135deg, #174b27, #07140b);
+}
+
+.hero h1 {
+    font-size: 60px;
+    color: #55e879;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    color: #d1e7d5;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #39c75b;
+    color: #07140b;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #70f58b;
+    transform: scale(1.05);
+}
+
+section {
+    padding: 65px 10%;
+    text-align: center;
+}
+
+section h2 {
+    color: #55e879;
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+.card {
+    display: inline-block;
+    background: #122b1b;
+    border: 1px solid #28663c;
+    border-radius: 12px;
+    padding: 30px;
+    margin: 12px;
+    width: 260px;
+    vertical-align: top;
+}
+
+.card h3 {
+    color: #55e879;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #d1e7d5;
+    line-height: 1.5;
+}
+
+.ip {
+    color: #70f58b;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.discord {
+    color: #70f58b;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    background: #102719;
+    padding: 25px;
+    text-align: center;
+    color: #9bb9a2;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h2>VEXORIS SMP</h2>
-<a href="https://discord.gg/KEPPynJsq">Discord</a>
+    <h2>VEXORIS SMP</h2>
+    <nav>
+        <a href="#about">À propos</a>
+        <a href="#rules">Règlements</a>
+        <a href="#join">Rejoindre</a>
+    </nav>
 </header>
+
 <div class="hero">
-<h1>VEXORIS SMP</h1>
-<p>Ton aventure commence ici.</p>
-<button onclick="copyIP()">COPIER L'IP</button>
-<p id="message"></p>
+    <h1>VEXORIS SMP</h1>
+    <p>Une aventure Minecraft. Une communauté. Ton histoire.</p>
+    <button onclick="copyIP()">COPIER L'IP</button>
+    <p id="message"></p>
 </div>
-<section>
-<h2>REJOINS LE SERVEUR</h2>
-<div class="card">
-<h3>Adresse Minecraft</h3>
-<p>VexorisSmp.aternos.me</p>
-<button onclick="copyIP()">Copier l'IP</button>
-</div>
-<div class="card">
-<h3>Notre Discord</h3>
-<p>Rejoins la communauté VEXORIS SMP!</p>
-<a href="https://discord.gg/KEPPynJsq"><button>REJOINDRE</button></a>
-</div>
+
+<section id="about">
+    <h2>À PROPOS DU SERVEUR</h2>
+
+    <div class="card">
+        <h3>🌿 Vanilla SMP</h3>
+        <p>Une expérience Minecraft survie.</p>
+    </div>
+
+    <div class="card">
+        <h3>⚔️ PvP</h3>
+        <p>Affronte les autres joueurs et relève des défis.</p>
+    </div>
+
+    <div class="card">
+        <h3>🤝 Communauté</h3>
+        <p>Construis, explore et joue avec les autres.</p>
+    </div>
 </section>
-<section>
-<h2>À PROPOS</h2>
-<div class="card"><h3>Vanilla SMP</h3><p>Une aventure Minecraft survie.</p></div>
-<div class="card"><h3>Communauté</h3><p>Joue et construis avec les autres.</p></div>
-<div class="card"><h3>PvP</h3><p>Prépare-toi à relever des défis!</p></div>
+
+<section id="rules">
+    <h2>RÈGLEMENTS</h2>
+
+    <div class="card">
+        <h3>Respect</h3>
+        <p>Respecte les autres joueurs.</p>
+    </div>
+
+    <div class="card">
+        <h3>Fair-play</h3>
+        <p>Pas de triche ni de hacks.</p>
+    </div>
+
+    <div class="card">
+        <h3>Amusement</h3>
+        <p>Amuse-toi et profite du serveur!</p>
+    </div>
 </section>
-<footer>© 2026 VEXORIS SMP</footer>
+
+<section id="join">
+    <h2>REJOINS VEXORIS SMP</h2>
+
+    <div class="card">
+        <h3>IP DU SERVEUR</h3>
+        <p class="ip">VexorisSmp.aternos.me</p>
+        <button onclick="copyIP()">COPIER L'IP</button>
+    </div>
+
+    <div class="card">
+        <h3>DISCORD</h3>
+        <p>Rejoins notre communauté!</p>
+        <br>
+        <a class="discord" href="https://discord.gg/KEPPynJsq" target="_blank">
+            REJOINDRE LE DISCORD
+        </a>
+    </div>
+</section>
+
+<footer>
+    © 2026 VEXORIS SMP — Tous droits réservés.
+</footer>
+
 <script>
-function copyIP(){
-navigator.clipboard.writeText("VexorisSmp.aternos.me").then(()=>{
-document.getElementById("message").textContent="IP copiée!";
-}).catch(()=>{
-document.getElementById("message").textContent="IP : VexorisSmp.aternos.me";
-});
+function copyIP() {
+    navigator.clipboard.writeText("VexorisSmp.aternos.me")
+    .then(() => {
+        document.getElementById("message").textContent = "IP copiée!";
+    })
+    .catch(() => {
+        document.getElementById("message").textContent =
+        "IP : VexorisSmp.aternos.me";
+    });
 }
 </script>
+
 </body>
 </html>
+
