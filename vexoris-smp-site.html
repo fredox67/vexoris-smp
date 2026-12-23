@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VEXORIS SMP — Un serveur Minecraft Vanilla où chaque aventure compte.">
+  <title>VEXORIS SMP — Serveur Minecraft</title>
+  <style>
+    :root {
+      --bg: #0b100d; --panel: #121a14; --panel2: #18231b;
+      --green: #8ee66b; --green2: #b5ff91; --text: #f2f7ef;
+      --muted: #aab8a7; --line: rgba(180,255,145,.16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 50% -15%, rgba(112,208,76,.18), transparent 48%),
+        linear-gradient(180deg, #0b100d, #0d140f 60%, #090e0b);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px);
+      background: rgba(9,14,11,.82); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 70px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:1.5px; }
+    .cube { width:30px; height:30px; display:grid; place-items:center; background:var(--green); color:#10200c; border-radius:8px; }
+    .links { display:flex; gap:24px; color:var(--muted); font-size:14px; }
+    .links a:hover { color:var(--green2); }
+    .hero { min-height: 590px; display:grid; place-items:center; text-align:center; padding:90px 0 75px; }
+    .eyebrow { display:inline-flex; gap:8px; align-items:center; color:var(--green2); border:1px solid var(--line); background:rgba(142,230,107,.07); border-radius:999px; padding:8px 14px; font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green); }
+    h1 { font-size:clamp(48px, 9vw, 92px); line-height:.98; margin:24px 0 18px; letter-spacing:-4px; }
+    h1 span { color:var(--green); text-shadow:0 0 35px rgba(142,230,107,.2); }
+    .hero p { max-width:620px; margin:0 auto; color:var(--muted); font-size:18px; line-height:1.7; }
+    .actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:32px; }
+    .btn { border:1px solid var(--line); padding:14px 20px; border-radius:10px; font-weight:800; cursor:pointer; transition:.2s; display:inline-flex; align-items:center; justify-content:center; gap:9px; }
+    .primary { background:var(--green); color:#10200c; border-color:var(--green); }
+    .primary:hover { background:var(--green2); transform:translateY(-2px); }
+    .secondary { background:rgba(255,255,255,.03); }
+    .secondary:hover { border-color:var(--green); color:var(--green2); }
+    .server-box { display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:480px; margin:38px auto 0; padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:rgba(18,26,20,.8); text-align:left; }
+    .server-box small { display:block; color:var(--muted); margin-bottom:5px; }
+    #server-ip { font-weight:800; letter-spacing:.4px; overflow-wrap:anywhere; }
+    .copy { border:0; border-radius:8px; background:var(--panel2); color:var(--green2); padding:10px 13px; cursor:pointer; font-weight:800; }
+    section { padding:78px 0; }
+    .section-head { text-align:center; margin-bottom:38px; }
+    .section-head small { color:var(--green); text-transform:uppercase; letter-spacing:2px; font-weight:900; }
+    h2 { font-size:clamp(30px,5vw,44px); margin:10px 0; letter-spacing:-1.5px; }
+    .section-head p { color:var(--muted); margin:0 auto; max-width:600px; line-height:1.7; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card { padding:24px; background:linear-gradient(145deg,var(--panel),rgba(18,26,20,.65)); border:1px solid var(--line); border-radius:15px; }
+    .icon { width:42px; height:42px; display:grid; place-items:center; border-radius:11px; background:rgba(142,230,107,.1); font-size:21px; margin-bottom:18px; }
+    .card h3 { margin:0 0 9px; font-size:19px; }
+    .card p { color:var(--muted); line-height:1.65; margin:0; font-size:14px; }
+    .rules { display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:850px; margin:auto; }
+    .rule { display:flex; gap:12px; padding:17px; background:var(--panel); border:1px solid var(--line); border-radius:12px; color:var(--muted); }
+    .rule b { color:var(--green2); }
+    .join { text-align:center; background:linear-gradient(135deg,rgba(142,230,107,.12),rgba(18,26,20,.3)); border:1px solid var(--line); border-radius:20px; padding:46px 24px; }
+    .join p { color:var(--muted); line-height:1.7; }
+    footer { border-top:1px solid var(--line); padding:25px 0; color:var(--muted); font-size:13px; }
+    .foot { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    @media(max-width:720px) {
+      .links { gap:12px; font-size:12px; }
+      .grid { grid-template-columns:1fr; }
+      .rules { grid-template-columns:1fr; }
+      .hero { min-height:540px; }
+      h1 { letter-spacing:-2px; }
+    }
+    @media(max-width:440px) { .links a:nth-child(2) { display:none; } .wrap { width:calc(100% - 28px); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#accueil"><span class="cube">T</span> VEXORIS SMP</a>
+        <div class="links">
+          <a href="#apropos">Le serveur</a><a href="#regles">Règlements</a><a href="#rejoindre">Nous rejoindre</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="wrap">
+        <div class="eyebrow"><span class="dot"></span> Minecraft Vanilla SMP</div>
+        <h1>TA SURVIE.<br><span>TON HISTOIRE.</span></h1>
+        <p>Bienvenue sur VEXORIS SMP. Pars à l'aventure, bâtis ton monde, rencontre d'autres joueurs et écris ta propre histoire dans un univers Minecraft vanilla.</p>
+        <div class="actions">
+          <a class="btn primary" href="#rejoindre">Jouer maintenant <span>→</span></a>
+          <a class="btn secondary" href="#apropos">Découvrir le serveur</a>
+        </div>
+        <div class="server-box">
+          <div><small>Adresse du serveur</small><div id="server-ip">TON-IP-MINECRAFT-ICI</div></div>
+          <button class="copy" onclick="copyIP()">Copier</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <div class="wrap">
+        <div class="section-head"><small>À propos</small><h2>Un SMP, une communauté.</h2><p>Un serveur axé sur l'expérience Minecraft classique : exploration, constructions, survie et moments mémorables.</p></div>
+        <div class="grid">
+          <article class="card"><div class="icon">🌲</div><h3>Vanilla</h3><p>Retrouve le plaisir de Minecraft avec une expérience de survie simple et authentique.</p></article>
+          <article class="card"><div class="icon">🏡</div><h3>Construis ton monde</h3><p>Crée ta base, développe tes projets et laisse ta marque sur le serveur.</p></article>
+          <article class="card"><div class="icon">🤝</div><h3>Joue ensemble</h3><p>Fais équipe avec les autres joueurs, explore et participe à la vie de la communauté.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="regles">
+      <div class="wrap">
+        <div class="section-head"><small>À respecter</small><h2>Les règlements</h2><p>Pour que tout le monde puisse profiter du serveur dans une bonne ambiance.</p></div>
+        <div class="rules">
+          <div class="rule"><span>01</span><div><b>Respecte les joueurs.</b><br>Pas d'insultes, de harcèlement ou de discrimination.</div></div>
+          <div class="rule"><span>02</span><div><b>Pas de triche.</b><br>Les cheats et avantages injustes sont interdits.</div></div>
+          <div class="rule"><span>03</span><div><b>Respecte les constructions.</b><br>Ne détruis pas et ne vole pas sans autorisation.</div></div>
+          <div class="rule"><span>04</span><div><b>Écoute le staff.</b><br>Respecte les décisions et les consignes de modération.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rejoindre">
+      <div class="wrap">
+        <div class="join">
+          <div class="eyebrow"><span class="dot"></span> Prêt à jouer ?</div>
+          <h2>Rejoins VEXORIS SMP</h2>
+          <p>Copie l'adresse du serveur dans Minecraft, puis viens vivre l'aventure avec nous.</p>
+          <div class="actions">
+            <button class="btn primary" onclick="copyIP()">Copier l'adresse IP</button>
+            <a class="btn secondary" id="discord-link" href="#" target="_blank" rel="noopener">VEXORIS SMP — Discord officiel</a>
+          </div>
+          <p style="font-size:12px;margin-top:20px">Java ou Bedrock : ajoute ici l'édition et la version prises en charge par ton serveur.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap foot"><span>© <span id="year"></span> VEXORIS SMP. Tous droits réservés.</span><span>Un serveur Minecraft communautaire.</span></div></footer>
+
+  <script>
+    // PERSONNALISATION : remplace ces deux valeurs par tes vraies informations.
+    const SERVER_IP = "VexorisSmp.aternos.me";
+    const DISCORD_URL = "#";
+
+    document.getElementById("server-ip").textContent = SERVER_IP;
+    document.getElementById("discord-link").href = DISCORD_URL;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function copyIP() {
+      if (SERVER_IP.includes("TON-IP")) {
+        alert("Ajoute d'abord l'adresse IP de ton serveur dans le code du site.");
+        return;
+      }
+      navigator.clipboard.writeText(SERVER_IP).then(() => {
+        alert("Adresse du serveur copiée !");
+      }).catch(() => {
+        alert("Copie cette adresse : " + SERVER_IP);
+      });
+    }
+  </script>
+</body>
+</html>
